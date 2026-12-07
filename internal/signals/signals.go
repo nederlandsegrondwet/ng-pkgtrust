@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 // Signal names, also used as keys for weights.

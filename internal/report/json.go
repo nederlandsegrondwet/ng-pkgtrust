@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/taytje/pkgtrust/internal/audit"
-	"github.com/taytje/pkgtrust/internal/score"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/score"
 )
 
 type jsonReport struct {

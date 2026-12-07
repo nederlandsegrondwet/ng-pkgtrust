@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/taytje/pkgtrust/data"
-	"github.com/taytje/pkgtrust/internal/api"
-	"github.com/taytje/pkgtrust/internal/config"
-	"github.com/taytje/pkgtrust/internal/pkg"
-	"github.com/taytje/pkgtrust/internal/score"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/data"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/api"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/config"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/score"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 var now = time.Date(2026, 12, 7, 0, 0, 0, 0, time.UTC)

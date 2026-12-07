@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 func newTestNPM(t *testing.T) *NPM {

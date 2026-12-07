@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/taytje/pkgtrust/internal/api"
-	"github.com/taytje/pkgtrust/internal/audit"
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/api"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 var now = time.Date(2026, 12, 7, 0, 0, 0, 0, time.UTC)

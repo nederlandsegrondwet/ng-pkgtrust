@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 func newTestOSV(t *testing.T) *OSV {

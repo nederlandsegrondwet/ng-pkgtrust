@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 // Environment variables read by pkgtrust.

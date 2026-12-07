@@ -39,11 +39,11 @@ changelog:
       - "^test:"
       - "^chore:"
 
-# Homebrew tap, once github.com/taytje/homebrew-tap exists:
+# Homebrew tap, once github.com/nederlandsegrondwet/homebrew-tap exists:
 # brews:
 #   - repository:
-#       owner: taytje
+#       owner: nederlandsegrondwet
 #       name: homebrew-tap
-#     homepage: https://github.com/taytje/pkgtrust
+#     homepage: https://github.com/nederlandsegrondwet/ng-pkgtrust
 #     description: Check how trustworthy a package is before you install it.
 #     license: MIT

@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 // OSVURL is the public OSV.dev API.

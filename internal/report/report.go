@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/taytje/pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
 )
 
 // Format is an output format name.

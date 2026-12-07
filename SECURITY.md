@@ -5,7 +5,7 @@
 Please **do not open a public issue** for security problems.
 
 Report them privately through GitHub:
-[Security → Report a vulnerability](https://github.com/taytje/pkgtrust/security/advisories/new).
+[Security → Report a vulnerability](https://github.com/nederlandsegrondwet/ng-pkgtrust/security/advisories/new).
 
 Include what you found, how to reproduce it and the version you used
 (`pkgtrust --version`). You can expect a first reply within 7 days. Once a

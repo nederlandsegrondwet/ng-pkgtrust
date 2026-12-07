@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/taytje/pkgtrust/internal/api"
-	"github.com/taytje/pkgtrust/internal/config"
-	"github.com/taytje/pkgtrust/internal/pkg"
-	"github.com/taytje/pkgtrust/internal/score"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/api"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/config"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/score"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 // Registry loads package metadata from one ecosystem.

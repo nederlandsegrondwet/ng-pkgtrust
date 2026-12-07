@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"sync/atomic"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 // GitHubURL is the public GitHub REST API.

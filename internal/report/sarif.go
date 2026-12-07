@@ -5,15 +5,15 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/taytje/pkgtrust/internal/audit"
-	"github.com/taytje/pkgtrust/internal/score"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/score"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 const (
 	sarifSchema  = "https://json.schemastore.org/sarif-2.1.0.json"
 	sarifVersion = "2.1.0"
-	infoURI      = "https://github.com/taytje/pkgtrust"
+	infoURI      = "https://github.com/nederlandsegrondwet/ng-pkgtrust"
 	lookupRule   = "lookup"
 )
 

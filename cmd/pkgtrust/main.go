@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/taytje/pkgtrust/internal/cli"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/cli"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

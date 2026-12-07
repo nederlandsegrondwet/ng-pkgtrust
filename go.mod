@@ -1,4 +1,4 @@
-module github.com/taytje/pkgtrust
+module github.com/nederlandsegrondwet/ng-pkgtrust
 
 go 1.27.4
 

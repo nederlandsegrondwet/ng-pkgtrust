@@ -10,18 +10,18 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/taytje/pkgtrust/data"
-	"github.com/taytje/pkgtrust/internal/api"
-	"github.com/taytje/pkgtrust/internal/audit"
-	"github.com/taytje/pkgtrust/internal/cache"
-	"github.com/taytje/pkgtrust/internal/config"
-	"github.com/taytje/pkgtrust/internal/pkg"
-	"github.com/taytje/pkgtrust/internal/report"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/data"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/api"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/cache"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/config"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/report"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 // RepoURL is the project home, sent in the User-Agent.
-const RepoURL = "https://github.com/taytje/pkgtrust"
+const RepoURL = "https://github.com/nederlandsegrondwet/ng-pkgtrust"
 
 // Exit codes.
 const (

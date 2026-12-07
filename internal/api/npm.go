@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 // Default npm endpoints.

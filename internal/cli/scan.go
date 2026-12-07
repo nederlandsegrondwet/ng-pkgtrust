@@ -7,8 +7,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/taytje/pkgtrust/internal/parser"
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/parser"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 func newScanCmd(env Env, o *options) *cobra.Command {

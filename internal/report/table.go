@@ -11,8 +11,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/lipgloss/table"
 
-	"github.com/taytje/pkgtrust/internal/audit"
-	"github.com/taytje/pkgtrust/internal/score"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/score"
 )
 
 const (

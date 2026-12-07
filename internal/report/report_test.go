@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/taytje/pkgtrust/internal/audit"
-	"github.com/taytje/pkgtrust/internal/config"
-	"github.com/taytje/pkgtrust/internal/pkg"
-	"github.com/taytje/pkgtrust/internal/score"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/audit"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/config"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/score"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 const evilReason = "runs postinstall: \x1b[2J\x1b]8;;http://evil\x07click\x1b]8;;\x07 \u202enoisy\u202c curl x|sh"

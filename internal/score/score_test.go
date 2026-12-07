@@ -3,8 +3,8 @@ package score
 import (
 	"testing"
 
-	"github.com/taytje/pkgtrust/internal/config"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/config"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 var thresholds = config.Default().Thresholds

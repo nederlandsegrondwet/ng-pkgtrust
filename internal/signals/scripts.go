@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/taytje/pkgtrust/internal/pkg"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 const maxCommandLen = 60

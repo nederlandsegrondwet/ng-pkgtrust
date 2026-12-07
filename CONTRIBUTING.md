@@ -8,8 +8,8 @@ You need Go (see `go.mod` for the version) and
 [golangci-lint](https://golangci-lint.run) v2.
 
 ```sh
-git clone https://github.com/taytje/pkgtrust
-cd pkgtrust
+git clone https://github.com/nederlandsegrondwet/ng-pkgtrust
+cd ng-pkgtrust
 make all        # lint, test and build
 ./bin/pkgtrust check npm express
 ```

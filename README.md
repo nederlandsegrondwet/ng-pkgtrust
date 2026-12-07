@@ -6,11 +6,11 @@
 
 **Check how trustworthy a package is before you install it.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/taytje/pkgtrust/ci.yml?branch=main&label=CI)](https://github.com/taytje/pkgtrust/actions/workflows/ci.yml)
-[![Go version](https://img.shields.io/github/go-mod/go-version/taytje/pkgtrust)](go.mod)
-[![Release](https://img.shields.io/github/v/release/taytje/pkgtrust)](https://github.com/taytje/pkgtrust/releases/latest)
-[![License](https://img.shields.io/github/license/taytje/pkgtrust)](LICENSE)
-[![Go Report Card](https://goreportcard.com/badge/github.com/taytje/pkgtrust)](https://goreportcard.com/report/github.com/taytje/pkgtrust)
+[![CI](https://img.shields.io/github/actions/workflow/status/nederlandsegrondwet/ng-pkgtrust/ci.yml?branch=main&label=CI)](https://github.com/nederlandsegrondwet/ng-pkgtrust/actions/workflows/ci.yml)
+[![Go version](https://img.shields.io/github/go-mod/go-version/nederlandsegrondwet/ng-pkgtrust)](go.mod)
+[![Release](https://img.shields.io/github/v/release/nederlandsegrondwet/ng-pkgtrust)](https://github.com/nederlandsegrondwet/ng-pkgtrust/releases/latest)
+[![License](https://img.shields.io/github/license/nederlandsegrondwet/ng-pkgtrust)](LICENSE)
+[![Go Report Card](https://goreportcard.com/badge/github.com/nederlandsegrondwet/ng-pkgtrust)](https://goreportcard.com/report/github.com/nederlandsegrondwet/ng-pkgtrust)
 
 [![Stack](https://skillicons.dev/icons?i=go,githubactions,linux,apple,windows)](https://skillicons.dev)
 
@@ -55,19 +55,19 @@ an advisory exists.
 **Go**
 
 ```sh
-go install github.com/taytje/pkgtrust/cmd/pkgtrust@latest
+go install github.com/nederlandsegrondwet/ng-pkgtrust/cmd/pkgtrust@latest
 ```
 
 **Release binaries**
 
 Download an archive for Linux, macOS or Windows from the
-[releases page](https://github.com/taytje/pkgtrust/releases/latest) and put
+[releases page](https://github.com/nederlandsegrondwet/ng-pkgtrust/releases/latest) and put
 `pkgtrust` on your `PATH`.
 
 **Homebrew** (coming soon)
 
 ```sh
-brew install taytje/tap/pkgtrust
+brew install nederlandsegrondwet/tap/pkgtrust
 ```
 
 ## Quick start
@@ -170,7 +170,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
-      - run: go install github.com/taytje/pkgtrust/cmd/pkgtrust@latest
+      - run: go install github.com/nederlandsegrondwet/ng-pkgtrust/cmd/pkgtrust@latest
       - name: Scan dependencies
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -256,4 +256,4 @@ Please report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=taytje/pkgtrust&type=Date)](https://star-history.com/#taytje/pkgtrust&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=nederlandsegrondwet/ng-pkgtrust&type=Date)](https://star-history.com/#nederlandsegrondwet/ng-pkgtrust&Date)

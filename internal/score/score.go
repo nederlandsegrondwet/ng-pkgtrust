@@ -4,8 +4,8 @@ package score
 import (
 	"math"
 
-	"github.com/taytje/pkgtrust/internal/config"
-	"github.com/taytje/pkgtrust/internal/signals"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/config"
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/signals"
 )
 
 // Rating is the overall risk level.
