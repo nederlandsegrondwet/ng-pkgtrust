@@ -1,0 +1,158 @@
+{
+ "_id": "esbuild",
+ "name": "esbuild",
+ "dist-tags": {
+  "latest": "0.28.2"
+ },
+ "versions": {
+  "0.28.0": {
+   "name": "esbuild",
+   "version": "0.28.0",
+   "maintainers": [
+    {
+     "name": "esbuild",
+     "email": "evan.exe+esbuild@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.0.tgz",
+    "shasum": "5dee347ffb3e3874212a35a69836b077b1ce6d96"
+   },
+   "scripts": {
+    "postinstall": "node install.js"
+   },
+   "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+     "id": "github",
+     "oidcConfigId": "oidc:b0cf120c-134e-4e78-a95a-6cbbb5de631f"
+    }
+   },
+   "repository": {
+    "url": "git+https://github.com/evanw/esbuild.git",
+    "type": "git"
+   }
+  },
+  "0.28.1": {
+   "name": "esbuild",
+   "version": "0.28.1",
+   "maintainers": [
+    {
+     "name": "esbuild",
+     "email": "evan.exe+esbuild@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.1.tgz",
+    "shasum": "ef45b4634c9c9d97a296aea4114a5f9840f95578"
+   },
+   "scripts": {
+    "postinstall": "node install.js"
+   },
+   "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+     "id": "github",
+     "oidcConfigId": "oidc:b0cf120c-134e-4e78-a95a-6cbbb5de631f"
+    }
+   },
+   "repository": {
+    "url": "git+https://github.com/evanw/esbuild.git",
+    "type": "git"
+   }
+  },
+  "0.28.2": {
+   "dist": {
+    "tarball": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+    "shasum": "0f43bd1bad955b72d24e2261e3abe5957ccf0816"
+   },
+   "name": "esbuild",
+   "scripts": {
+    "postinstall": "node install.js"
+   },
+   "version": "0.28.2",
+   "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+     "id": "github",
+     "oidcConfigId": "oidc:b0cf120c-134e-4e78-a95a-6cbbb5de631f"
+    }
+   },
+   "repository": {
+    "url": "git+https://github.com/evanw/esbuild.git",
+    "type": "git"
+   },
+   "maintainers": [
+    {
+     "name": "esbuild",
+     "email": "evan.exe+esbuild@gmail.com"
+    }
+   ]
+  },
+  "0.0.0": {
+   "name": "esbuild",
+   "version": "0.0.0",
+   "maintainers": [
+    {
+     "name": "evanw",
+     "email": "evan.exe@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/esbuild/-/esbuild-0.0.0.tgz",
+    "shasum": "9b5ddd4298b85f01eb2707d175cc07a2bcb4189b"
+   },
+   "_npmUser": {
+    "name": "evanw",
+    "email": "evan.exe@gmail.com"
+   }
+  },
+  "0.0.11": {
+   "name": "esbuild",
+   "version": "0.0.11",
+   "maintainers": [
+    {
+     "name": "evanw",
+     "email": "evan.exe@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/esbuild/-/esbuild-0.0.11.tgz",
+    "shasum": "3b0db6dcf0dbc3f2a4bf45a59dac835ea7fc7390"
+   },
+   "_npmUser": {
+    "name": "evanw",
+    "email": "evan.exe@gmail.com"
+   },
+   "repository": {
+    "url": "git+https://github.com/evanw/esbuild.git",
+    "type": "git"
+   }
+  }
+ },
+ "time": {
+  "created": "2017-11-26T05:52:58.272Z",
+  "modified": "2026-08-08T20:00:55.803Z",
+  "0.0.0": "2017-11-26T05:52:58.272Z",
+  "0.0.11": "2020-04-07T04:34:26.497Z",
+  "0.28.0": "2026-04-02T20:38:46.463Z",
+  "0.28.1": "2026-06-11T22:47:05.085Z",
+  "0.28.2": "2026-08-08T20:00:55.454Z"
+ },
+ "license": "MIT",
+ "homepage": "https://github.com/evanw/esbuild#readme",
+ "repository": {
+  "url": "git+https://github.com/evanw/esbuild.git",
+  "type": "git"
+ },
+ "description": "An extremely fast JavaScript and CSS bundler and minifier.",
+ "maintainers": [
+  {
+   "name": "esbuild",
+   "email": "evan.exe+esbuild@gmail.com"
+  }
+ ]
+}

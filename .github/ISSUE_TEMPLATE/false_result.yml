@@ -1,0 +1,33 @@
+name: Wrong score
+description: A package was flagged that should not be, or missed one that should
+labels: [scoring]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      placeholder: npm expresss@0.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - False positive (safe package scored too low)
+        - False negative (risky package scored too high)
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: pkgtrust output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the score is wrong
+    validations:
+      required: true

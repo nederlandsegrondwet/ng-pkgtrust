@@ -1,0 +1,272 @@
+{
+ "_id": "express",
+ "name": "express",
+ "dist-tags": {
+  "latest-4": "4.22.3",
+  "latest": "5.3.0"
+ },
+ "versions": {
+  "4.22.1": {
+   "name": "express",
+   "version": "4.22.1",
+   "maintainers": [
+    {
+     "name": "wesleytodd",
+     "email": "wes@wesleytodd.com"
+    },
+    {
+     "name": "jonchurch",
+     "email": "npm@jonchurch.com"
+    },
+    {
+     "name": "ctcpip",
+     "email": "c@labsector.com"
+    },
+    {
+     "name": "ulisesgascon",
+     "email": "ulisesgascondev@gmail.com"
+    },
+    {
+     "name": "sheplu",
+     "email": "jean.burellier@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/express/-/express-4.22.1.tgz",
+    "shasum": "1de23a09745a4fffdb39247b344bb5eaff382069"
+   },
+   "scripts": {
+    "lint": "eslint .",
+    "test": "mocha --require test/support/env --reporter spec --bail --check-leaks test/ test/acceptance/",
+    "test-ci": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test",
+    "test-cov": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test",
+    "test-tap": "mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/"
+   },
+   "_npmUser": {
+    "name": "jonchurch",
+    "email": "npm@jonchurch.com"
+   },
+   "repository": {
+    "url": "git+https://github.com/expressjs/express.git",
+    "type": "git"
+   }
+  },
+  "4.22.2": {
+   "name": "express",
+   "version": "4.22.2",
+   "maintainers": [
+    {
+     "name": "wesleytodd",
+     "email": "wes@wesleytodd.com"
+    },
+    {
+     "name": "jonchurch",
+     "email": "npm@jonchurch.com"
+    },
+    {
+     "name": "ctcpip",
+     "email": "c@labsector.com"
+    },
+    {
+     "name": "ulisesgascon",
+     "email": "ulisesgascondev@gmail.com"
+    },
+    {
+     "name": "sheplu",
+     "email": "jean.burellier@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/express/-/express-4.22.2.tgz",
+    "shasum": "c17ae0981e5efc24b22272f0e041c4662503b700"
+   },
+   "scripts": {
+    "lint": "eslint .",
+    "test": "mocha --require test/support/env --reporter spec --bail --check-leaks test/ test/acceptance/",
+    "test-ci": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test",
+    "test-cov": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test",
+    "test-tap": "mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/"
+   },
+   "_npmUser": {
+    "name": "jonchurch",
+    "email": "npm@jonchurch.com"
+   },
+   "repository": {
+    "url": "git+https://github.com/expressjs/express.git",
+    "type": "git"
+   }
+  },
+  "4.22.3": {
+   "name": "express",
+   "version": "4.22.3",
+   "maintainers": [
+    {
+     "name": "wesleytodd",
+     "email": "wes@wesleytodd.com"
+    },
+    {
+     "name": "jonchurch",
+     "email": "npm@jonchurch.com"
+    },
+    {
+     "name": "ctcpip",
+     "email": "c@labsector.com"
+    },
+    {
+     "name": "ulisesgascon",
+     "email": "ulisesgascondev@gmail.com"
+    },
+    {
+     "name": "sheplu",
+     "email": "jean.burellier@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/express/-/express-4.22.3.tgz",
+    "shasum": "e8f898d3c17582b1e311dd2c5cd6d8deff84724b"
+   },
+   "scripts": {
+    "lint": "eslint .",
+    "test": "mocha --require test/support/env --reporter spec --bail --check-leaks test/ test/acceptance/",
+    "test-ci": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test",
+    "test-cov": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test",
+    "test-tap": "mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/"
+   },
+   "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "approver": {
+     "name": "ulisesgascon",
+     "email": "ulisesgascondev@gmail.com"
+    },
+    "trustedPublisher": {
+     "id": "github",
+     "oidcConfigId": "oidc:99dba195-afaa-4d25-9fac-f714da8caf90"
+    }
+   },
+   "repository": {
+    "url": "git+https://github.com/expressjs/express.git",
+    "type": "git"
+   }
+  },
+  "5.3.0": {
+   "name": "express",
+   "version": "5.3.0",
+   "maintainers": [
+    {
+     "name": "wesleytodd",
+     "email": "wes@wesleytodd.com"
+    },
+    {
+     "name": "jonchurch",
+     "email": "npm@jonchurch.com"
+    },
+    {
+     "name": "ctcpip",
+     "email": "c@labsector.com"
+    },
+    {
+     "name": "ulisesgascon",
+     "email": "ulisesgascondev@gmail.com"
+    },
+    {
+     "name": "sheplu",
+     "email": "jean.burellier@gmail.com"
+    }
+   ],
+   "dist": {
+    "tarball": "https://registry.npmjs.org/express/-/express-5.3.0.tgz",
+    "shasum": "ab72dace89c50c8417bd3f865dad0b4fd1ca1c73"
+   },
+   "scripts": {
+    "lint": "eslint .",
+    "test": "mocha --require test/support/env --reporter spec --check-leaks test/ test/acceptance/",
+    "test-ci": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test",
+    "lint:fix": "eslint . --fix",
+    "test-cov": "nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test",
+    "test-tap": "mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/"
+   },
+   "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "approver": {
+     "name": "ulisesgascon",
+     "email": "ulisesgascondev@gmail.com"
+    },
+    "trustedPublisher": {
+     "id": "github",
+     "oidcConfigId": "99dba195-afaa-4d25-9fac-f714da8caf90"
+    }
+   },
+   "repository": {
+    "url": "git+https://github.com/expressjs/express.git",
+    "type": "git"
+   }
+  },
+  "0.14.0": {
+   "name": "express",
+   "version": "0.14.0",
+   "dist": {
+    "tarball": "https://registry.npmjs.org/express/-/express-0.14.0.tgz",
+    "shasum": "7b33a9fb54c605a3be46c1d3dbbc821acf1d2efb"
+   },
+   "scripts": {
+    "test": "make test"
+   }
+  },
+  "0.14.1": {
+   "name": "express",
+   "version": "0.14.1",
+   "dist": {
+    "tarball": "https://registry.npmjs.org/express/-/express-0.14.1.tgz",
+    "shasum": "40b0119ea0549892b03b5bb56c79cdff468d04b4"
+   },
+   "scripts": {
+    "test": "make test"
+   }
+  }
+ },
+ "time": {
+  "created": "2010-12-29T19:38:25.450Z",
+  "modified": "2026-11-07T17:35:30.254Z",
+  "0.14.1": "2010-12-29T19:38:25.450Z",
+  "0.14.0": "2010-12-29T19:38:25.450Z",
+  "4.22.1": "2025-12-01T20:50:41.122Z",
+  "4.22.2": "2026-05-11T18:50:00.007Z",
+  "4.22.3": "2026-09-14T06:46:38.631Z",
+  "5.3.0": "2026-10-09T12:56:54.505Z"
+ },
+ "author": {
+  "name": "TJ Holowaychuk",
+  "email": "tj@vision-media.ca"
+ },
+ "license": "MIT",
+ "homepage": "https://expressjs.com/",
+ "repository": {
+  "url": "git+https://github.com/expressjs/express.git",
+  "type": "git"
+ },
+ "description": "Fast, unopinionated, minimalist web framework",
+ "maintainers": [
+  {
+   "name": "wesleytodd",
+   "email": "wes@wesleytodd.com"
+  },
+  {
+   "name": "jonchurch",
+   "email": "npm@jonchurch.com"
+  },
+  {
+   "name": "ctcpip",
+   "email": "c@labsector.com"
+  },
+  {
+   "name": "ulisesgascon",
+   "email": "ulisesgascondev@gmail.com"
+  },
+  {
+   "name": "sheplu",
+   "email": "jean.burellier@gmail.com"
+  }
+ ]
+}
