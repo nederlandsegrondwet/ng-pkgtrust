@@ -153,7 +153,7 @@ func rule(id string) sarifRule {
 		ID:               "pkgtrust/" + id,
 		Name:             id,
 		ShortDescription: sarifText{desc},
-		HelpURI:          infoURI + "/blob/main/docs/signals.md#" + id,
+		HelpURI:          infoURI + "/blob/master/docs/signals.md#" + id,
 		Properties: map[string]any{
 			"tags":              []string{"security", "supply-chain"},
 			"security-severity": securitySeverity[id],

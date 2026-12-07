@@ -6,7 +6,7 @@
 
 **Check how trustworthy a package is before you install it.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/nederlandsegrondwet/ng-pkgtrust/ci.yml?branch=main&label=CI)](https://github.com/nederlandsegrondwet/ng-pkgtrust/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/nederlandsegrondwet/ng-pkgtrust/ci.yml?branch=master&label=CI)](https://github.com/nederlandsegrondwet/ng-pkgtrust/actions/workflows/ci.yml)
 [![Go version](https://img.shields.io/github/go-mod/go-version/nederlandsegrondwet/ng-pkgtrust)](go.mod)
 [![Release](https://img.shields.io/github/v/release/nederlandsegrondwet/ng-pkgtrust)](https://github.com/nederlandsegrondwet/ng-pkgtrust/releases/latest)
 [![License](https://img.shields.io/github/license/nederlandsegrondwet/ng-pkgtrust)](LICENSE)
