@@ -1,0 +1,15 @@
+{
+ "express": {
+  "downloads": 224957025,
+  "package": "express",
+  "start": "2026-12-01",
+  "end": "2026-12-07"
+ },
+ "esbuild": {
+  "downloads": 468365927,
+  "package": "esbuild",
+  "start": "2026-12-01",
+  "end": "2026-12-07"
+ },
+ "this-package-does-not-exist-at-all": null
+}

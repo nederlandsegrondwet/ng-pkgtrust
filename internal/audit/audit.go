@@ -18,6 +18,8 @@ import (
 // Registry loads package metadata from one ecosystem.
 type Registry interface {
 	Fetch(ctx context.Context, name, version string) (*pkg.Package, error)
+	// Downloads returns weekly download counts; unknown names are left out.
+	Downloads(ctx context.Context, names []string) map[string]int64
 }
 
 // Advisories looks up known vulnerabilities.
@@ -55,9 +57,20 @@ type Result struct {
 // Run audits deps and returns one Result per dependency, in input order.
 func (a *Auditor) Run(ctx context.Context, deps []pkg.Dependency) []Result {
 	results := make([]Result, len(deps))
+	var downloads map[pkg.Ecosystem]map[string]int64
+	var wg sync.WaitGroup
+	wg.Go(func() { downloads = a.downloads(ctx, deps) })
 	forEach(len(deps), a.Workers, func(i int) {
 		results[i] = a.fetch(ctx, deps[i])
 	})
+	wg.Wait()
+	for _, r := range results {
+		if p := r.Package; p != nil {
+			if n, ok := downloads[p.Ecosystem][p.Name]; ok {
+				p.Downloads = n
+			}
+		}
+	}
 	a.addVulns(ctx, results)
 	for i := range results {
 		if p := results[i].Package; p != nil {
@@ -89,6 +102,33 @@ func (a *Auditor) fetch(ctx context.Context, dep pkg.Dependency) Result {
 	}
 	r.Package = p
 	return r
+}
+
+// downloads looks up download counts for every dependency, one batch per
+// ecosystem, while metadata is still being fetched.
+func (a *Auditor) downloads(ctx context.Context, deps []pkg.Dependency) map[pkg.Ecosystem]map[string]int64 {
+	names := map[pkg.Ecosystem][]string{}
+	seen := map[pkg.Ref]bool{}
+	for _, d := range deps {
+		key := pkg.Ref{Ecosystem: d.Ecosystem, Name: d.Name}
+		if _, ok := a.Registries[d.Ecosystem]; ok && !seen[key] {
+			seen[key] = true
+			names[d.Ecosystem] = append(names[d.Ecosystem], d.Name)
+		}
+	}
+	var mu sync.Mutex
+	out := make(map[pkg.Ecosystem]map[string]int64, len(names))
+	var wg sync.WaitGroup
+	for eco, list := range names {
+		wg.Go(func() {
+			counts := a.Registries[eco].Downloads(ctx, list)
+			mu.Lock()
+			out[eco] = counts
+			mu.Unlock()
+		})
+	}
+	wg.Wait()
+	return out
 }
 
 func (a *Auditor) notFoundHint(dep pkg.Dependency) string {

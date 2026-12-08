@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
@@ -82,16 +83,26 @@ func (p *PyPI) Fetch(ctx context.Context, name, version string) (*pkg.Package, e
 	if !ok {
 		return nil, fmt.Errorf("pypi package %q version %q %w", name, version, ErrNotFound)
 	}
+	releases := pypiReleases(project.Releases)
 	info := project.Info
+	var (
+		prev    *pkg.VersionInfo
+		infoErr error
+		wg      sync.WaitGroup
+	)
+	wg.Go(func() { prev = p.previous(ctx, name, releases, version, project.Releases) })
 	if version != project.Info.Version {
 		v, err := p.project(ctx, name, version)
-		if err != nil {
-			return nil, err
+		if err == nil {
+			info = v.Info
 		}
-		info = v.Info
+		infoErr = err
+	}
+	wg.Wait()
+	if infoErr != nil {
+		return nil, infoErr
 	}
 
-	releases := pypiReleases(project.Releases)
 	out := &pkg.Package{
 		Ecosystem:    pkg.PyPI,
 		Name:         name,
@@ -101,12 +112,12 @@ func (p *PyPI) Fetch(ctx context.Context, name, version string) (*pkg.Package, e
 		Organization: project.Ownership.Organization,
 		Current:      versionInfo(version, info, files),
 		Repository:   cmp.Or(repositoryURL(info), repositoryURL(project.Info)),
-		Downloads:    p.weeklyDownloads(ctx, name),
+		Downloads:    pkg.UnknownDownloads,
+		Previous:     prev,
 	}
 	if len(releases) > 0 {
 		out.Created = releases[0].Time
 	}
-	out.Previous = p.previous(ctx, name, releases, version, project.Releases)
 	return out, nil
 }
 
@@ -133,6 +144,24 @@ func (p *PyPI) previous(ctx context.Context, name string, releases []pkg.Release
 	}
 	info := versionInfo(prev, doc.Info, all[prev])
 	return &info
+}
+
+// Downloads returns last week's download counts from pypistats.org, which
+// has no bulk endpoint. Names whose count is unavailable are left out.
+func (p *PyPI) Downloads(ctx context.Context, names []string) map[string]int64 {
+	var mu sync.Mutex
+	out := make(map[string]int64, len(names))
+	parallel(len(names), statsWorkers, func(i int) {
+		if pkg.ValidateName(pkg.PyPI, names[i]) != nil {
+			return
+		}
+		if n := p.weeklyDownloads(ctx, names[i]); n != pkg.UnknownDownloads {
+			mu.Lock()
+			out[names[i]] = n
+			mu.Unlock()
+		}
+	})
+	return out
 }
 
 func (p *PyPI) weeklyDownloads(ctx context.Context, name string) int64 {

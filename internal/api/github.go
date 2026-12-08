@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"sync"
 	"sync/atomic"
 
 	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
@@ -18,6 +19,7 @@ type GitHub struct {
 	client  *Client
 	token   string
 	limited atomic.Bool
+	seen    sync.Map // pkg.Repo -> pkg.RepoStatus, so a repo is checked once per run
 	BaseURL string
 }
 
@@ -33,6 +35,17 @@ func (g *GitHub) Status(ctx context.Context, repo pkg.Repo) pkg.RepoStatus {
 	if repo.Host != "github.com" || g.limited.Load() {
 		return pkg.RepoUnverified
 	}
+	if s, ok := g.seen.Load(repo); ok {
+		return s.(pkg.RepoStatus)
+	}
+	s := g.status(ctx, repo)
+	if s != pkg.RepoUnverified {
+		g.seen.Store(repo, s)
+	}
+	return s
+}
+
+func (g *GitHub) status(ctx context.Context, repo pkg.Repo) pkg.RepoStatus {
 	header := http.Header{
 		"Accept":               {"application/vnd.github+json"},
 		"X-Github-Api-Version": {"2022-11-28"},

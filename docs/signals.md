@@ -47,8 +47,10 @@ counts as a single typo.
 | Same as a popular name except for separators (`react_dom`) | 0.9 |
 | 1 typo away, name at least 4 characters (`expresss`, `reqeusts`) | 0.9 |
 | 2 typos away, name at least 9 characters | 0.6 |
+| Popular name plus a common affix (`express-js`, `node-lodash`, `requests-python`) | 0.6 |
 
-Short names are only compared at distance 1 because they collide by chance.
+Short names are only compared at distance 1 because they collide by chance,
+and affix matches need a popular name of at least 4 characters.
 Packages that are popular themselves are not flagged; see the combination
 rules in [scoring](scoring.md#combination-rules).
 
@@ -108,7 +110,9 @@ repositories are left unverified.
 
 ## popularity
 
-Weekly downloads from api.npmjs.org (npm) or pypistats.org (PyPI).
+Weekly downloads from api.npmjs.org (npm) or pypistats.org (PyPI). npm
+counts are fetched in bulk, up to 128 packages per request, while metadata
+is still loading.
 
 | Weekly downloads | Severity |
 |---|---|

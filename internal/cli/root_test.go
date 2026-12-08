@@ -29,6 +29,16 @@ func (f fakeRegistry) Fetch(_ context.Context, name, version string) (*pkg.Packa
 	return &cp, nil
 }
 
+func (f fakeRegistry) Downloads(_ context.Context, names []string) map[string]int64 {
+	out := map[string]int64{}
+	for _, n := range names {
+		if p, ok := f[n]; ok {
+			out[n] = p.Downloads
+		}
+	}
+	return out
+}
+
 type noAdvisories struct{}
 
 func (noAdvisories) Batch(_ context.Context, refs []pkg.Ref) ([][]string, error) {

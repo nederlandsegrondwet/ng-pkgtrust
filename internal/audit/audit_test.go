@@ -43,6 +43,16 @@ func (f *fakeRegistry) Fetch(_ context.Context, name, _ string) (*pkg.Package, e
 	return &cp, nil
 }
 
+func (f *fakeRegistry) Downloads(_ context.Context, names []string) map[string]int64 {
+	out := map[string]int64{}
+	for _, n := range names {
+		if p, ok := f.pkgs[n]; ok {
+			out[n] = p.Downloads
+		}
+	}
+	return out
+}
+
 type fakeAdvisories struct {
 	ids      map[string][]string
 	vulns    map[string]pkg.Vuln
@@ -193,4 +203,29 @@ func TestRunUnsupportedEcosystem(t *testing.T) {
 	if results[0].Err == nil {
 		t.Fatal("expected error")
 	}
+}
+
+func TestRunFillsDownloadsInOneBatch(t *testing.T) {
+	reg := &countingRegistry{fakeRegistry: fakeRegistry{pkgs: map[string]*pkg.Package{"express": healthy("express"), "lodash": healthy("lodash")}}}
+	reg.pkgs["lodash"].Downloads = 42
+	a := newAuditor(t, &reg.fakeRegistry, &fakeAdvisories{lookups: map[string]int{}})
+	a.Registries[pkg.NPM] = reg
+	results := a.Run(context.Background(), deps("express", "lodash", "express"))
+	if reg.batches.Load() != 1 || reg.names.Load() != 2 {
+		t.Errorf("Downloads called %d times with %d names, want 1 call with 2 unique names", reg.batches.Load(), reg.names.Load())
+	}
+	if results[1].Package.Downloads != 42 {
+		t.Errorf("lodash downloads = %d", results[1].Package.Downloads)
+	}
+}
+
+type countingRegistry struct {
+	fakeRegistry
+	batches, names atomic.Int32
+}
+
+func (c *countingRegistry) Downloads(ctx context.Context, names []string) map[string]int64 {
+	c.batches.Add(1)
+	c.names.Add(int32(len(names)))
+	return c.fakeRegistry.Downloads(ctx, names)
 }

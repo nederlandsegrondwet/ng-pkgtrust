@@ -13,6 +13,7 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"strconv"
+	"sync"
 	"time"
 )
 
@@ -25,6 +26,9 @@ const (
 const (
 	maxBackoff    = 10 * time.Second
 	maxRetryAfter = 30 * time.Second
+	// idleConnsPerHost keeps enough warm connections for every worker, so
+	// requests to the same registry reuse TLS sessions instead of redialing.
+	idleConnsPerHost = 64
 )
 
 // ErrNotFound is returned when a resource does not exist (HTTP 404).
@@ -64,6 +68,16 @@ type Client struct {
 	timeout   time.Duration
 	retries   int
 	backoff   time.Duration
+
+	mu       sync.Mutex
+	inflight map[string]*call
+}
+
+// call is a request in progress that identical requests wait on.
+type call struct {
+	done chan struct{}
+	data []byte
+	err  error
 }
 
 // NewClient returns a Client with sensible defaults for zero options.
@@ -75,9 +89,10 @@ func NewClient(opts Options) *Client {
 		timeout:   opts.Timeout,
 		retries:   opts.Retries,
 		backoff:   opts.Backoff,
+		inflight:  map[string]*call{},
 	}
 	if c.http == nil {
-		c.http = &http.Client{}
+		c.http = &http.Client{Transport: newTransport()}
 	}
 	if c.timeout <= 0 {
 		c.timeout = 20 * time.Second
@@ -86,6 +101,13 @@ func NewClient(opts Options) *Client {
 		c.backoff = 500 * time.Millisecond
 	}
 	return c
+}
+
+func newTransport() *http.Transport {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.MaxIdleConnsPerHost = idleConnsPerHost
+	t.ForceAttemptHTTP2 = true
+	return t
 }
 
 // Request describes one HTTP call.
@@ -124,6 +146,8 @@ func (c *Client) DoJSON(ctx context.Context, req Request, v any) error {
 }
 
 // Do performs req with caching and retries and returns the response body.
+// Identical requests made while one is in flight share its result. The
+// returned slice may be shared and must not be modified.
 func (c *Client) Do(ctx context.Context, req Request) ([]byte, error) {
 	key := cacheKey(req)
 	if c.cache != nil {
@@ -131,14 +155,30 @@ func (c *Client) Do(ctx context.Context, req Request) ([]byte, error) {
 			return data, nil
 		}
 	}
-	data, err := c.doWithRetry(ctx, req)
-	if err != nil {
-		return nil, err
+
+	c.mu.Lock()
+	if cl, ok := c.inflight[key]; ok {
+		c.mu.Unlock()
+		select {
+		case <-cl.done:
+			return cl.data, cl.err
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
 	}
-	if c.cache != nil {
-		_ = c.cache.Put(key, data)
+	cl := &call{done: make(chan struct{})}
+	c.inflight[key] = cl
+	c.mu.Unlock()
+
+	cl.data, cl.err = c.doWithRetry(ctx, req)
+	if cl.err == nil && c.cache != nil {
+		_ = c.cache.Put(key, cl.data)
 	}
-	return data, nil
+	c.mu.Lock()
+	delete(c.inflight, key)
+	c.mu.Unlock()
+	close(cl.done)
+	return cl.data, cl.err
 }
 
 func (c *Client) doWithRetry(ctx context.Context, req Request) ([]byte, error) {

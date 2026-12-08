@@ -12,11 +12,33 @@ import (
 type Popular struct {
 	names map[pkg.Ecosystem][]string
 	set   map[pkg.Ecosystem]map[string]bool
+	// bare maps each name without separators to the popular name.
+	bare map[pkg.Ecosystem]map[string]string
 }
+
+// affixes are words attackers attach to a popular name ("express-js",
+// "python-requests"), applied to normalized names.
+var affixes = map[pkg.Ecosystem]struct{ prefixes, suffixes []string }{
+	pkg.NPM: {
+		prefixes: []string{"node-", "js-"},
+		suffixes: []string{"-js", ".js", "js", "-node", "-nodejs", "-npm", "-lib"},
+	},
+	pkg.PyPI: {
+		prefixes: []string{"python-", "py-", "py"},
+		suffixes: []string{"-python", "-py", "py", "-lib"},
+	},
+}
+
+// minComboBase keeps short popular names ("six", "ms") out of affix matches.
+const minComboBase = 4
 
 // ParsePopular reads lines of the form "npm:express"; # starts a comment.
 func ParsePopular(text string) (*Popular, error) {
-	p := &Popular{names: map[pkg.Ecosystem][]string{}, set: map[pkg.Ecosystem]map[string]bool{}}
+	p := &Popular{
+		names: map[pkg.Ecosystem][]string{},
+		set:   map[pkg.Ecosystem]map[string]bool{},
+		bare:  map[pkg.Ecosystem]map[string]string{},
+	}
 	sc := bufio.NewScanner(strings.NewReader(text))
 	for line := 1; sc.Scan(); line++ {
 		s := strings.TrimSpace(sc.Text())
@@ -31,10 +53,14 @@ func ParsePopular(text string) (*Popular, error) {
 		n := pkg.Normalize(eco, name)
 		if p.set[eco] == nil {
 			p.set[eco] = map[string]bool{}
+			p.bare[eco] = map[string]string{}
 		}
 		if !p.set[eco][n] {
 			p.set[eco][n] = true
 			p.names[eco] = append(p.names[eco], n)
+			if _, taken := p.bare[eco][stripSeparators(n)]; !taken {
+				p.bare[eco][stripSeparators(n)] = n
+			}
 		}
 	}
 	return p, sc.Err()
@@ -50,6 +76,8 @@ type Match struct {
 	Target    string
 	Distance  int
 	Separator bool
+	// Affix is set when the name is the target plus a word such as "-js".
+	Affix string
 }
 
 // Closest returns the popular package name most similar to name.
@@ -61,12 +89,11 @@ func (p *Popular) Closest(eco pkg.Ecosystem, name string) (Match, bool) {
 	if p.set[eco][n] {
 		return Match{}, false
 	}
-	bare := stripSeparators(n)
+	if target, ok := p.bare[eco][stripSeparators(n)]; ok {
+		return Match{Target: target, Distance: 1, Separator: true}, true
+	}
 	best := Match{Distance: 3}
 	for _, target := range p.names[eco] {
-		if bare == stripSeparators(target) {
-			return Match{Target: target, Distance: 1, Separator: true}, true
-		}
 		if abs(len(target)-len(n)) >= best.Distance {
 			continue
 		}
@@ -74,7 +101,36 @@ func (p *Popular) Closest(eco pkg.Ecosystem, name string) (Match, bool) {
 			best = Match{Target: target, Distance: d}
 		}
 	}
-	return best, best.Target != ""
+	if best.Target != "" {
+		return best, true
+	}
+	return p.combo(eco, n)
+}
+
+// combo finds a popular name hidden inside name with an added affix.
+func (p *Popular) combo(eco pkg.Ecosystem, n string) (Match, bool) {
+	a := affixes[eco]
+	try := func(base, affix string) (Match, bool) {
+		if len(base) >= minComboBase && p.set[eco][base] {
+			return Match{Target: base, Affix: affix}, true
+		}
+		return Match{}, false
+	}
+	for _, pre := range a.prefixes {
+		if base, ok := strings.CutPrefix(n, pre); ok {
+			if m, ok := try(base, pre); ok {
+				return m, true
+			}
+		}
+	}
+	for _, suf := range a.suffixes {
+		if base, ok := strings.CutSuffix(n, suf); ok {
+			if m, ok := try(base, suf); ok {
+				return m, true
+			}
+		}
+	}
+	return Match{}, false
 }
 
 // Check is the typosquat signal.
@@ -86,6 +142,8 @@ func (p *Popular) Check(eco pkg.Ecosystem, name string) Result {
 	switch {
 	case !found:
 		return ok(Typosquat, "not similar to any popular package")
+	case m.Affix != "":
+		return flag(Typosquat, 0.6, fmt.Sprintf("popular package %q with %q added", m.Target, m.Affix))
 	case m.Separator:
 		return flag(Typosquat, 0.9, fmt.Sprintf("differs from popular package %q only by separators", m.Target))
 	case m.Distance == 1:

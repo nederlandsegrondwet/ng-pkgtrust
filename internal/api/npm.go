@@ -5,9 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
+	"slices"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
@@ -20,6 +23,14 @@ const (
 )
 
 var npmInstallHooks = []string{"preinstall", "install", "postinstall"}
+
+const (
+	// npmBulkSize is the most packages api.npmjs.org returns per bulk lookup.
+	npmBulkSize = 128
+	// statsWorkers bounds parallel requests to download-count services,
+	// which rate-limit aggressively.
+	statsWorkers = 4
+)
 
 // NPM reads package metadata from the npm registry.
 type NPM struct {
@@ -45,22 +56,72 @@ func (n *NPM) Fetch(ctx context.Context, name, version string) (*pkg.Package, er
 	if err := n.client.GetJSON(ctx, n.RegistryURL+"/"+url.PathEscape(name), PackumentSize, &doc); err != nil {
 		return nil, registryError(pkg.NPM, name, err)
 	}
-	p, err := doc.toPackage(name, version)
-	if err != nil {
-		return nil, err
-	}
-	p.Downloads = n.weeklyDownloads(ctx, name)
-	return p, nil
+	return doc.toPackage(name, version)
 }
 
-func (n *NPM) weeklyDownloads(ctx context.Context, name string) int64 {
-	var resp struct {
-		Downloads int64 `json:"downloads"`
+type npmDownloads struct {
+	Downloads int64 `json:"downloads"`
+}
+
+// Downloads returns last week's download counts. Unscoped names are looked
+// up in bulk; scoped names, which the bulk API rejects, one at a time.
+// Names whose count is unavailable are left out.
+func (n *NPM) Downloads(ctx context.Context, names []string) map[string]int64 {
+	var bulk, single []string
+	for _, name := range names {
+		switch {
+		case pkg.ValidateName(pkg.NPM, name) != nil:
+		case strings.HasPrefix(name, "@"):
+			single = append(single, name)
+		default:
+			bulk = append(bulk, name)
+		}
 	}
+	var batches [][]string
+	for chunk := range slices.Chunk(bulk, npmBulkSize) {
+		if len(chunk) == 1 {
+			single = append(single, chunk[0])
+		} else {
+			batches = append(batches, chunk)
+		}
+	}
+
+	var mu sync.Mutex
+	out := make(map[string]int64, len(names))
+	parallel(len(batches)+len(single), statsWorkers, func(i int) {
+		var counts map[string]int64
+		if i < len(batches) {
+			counts = n.bulkDownloads(ctx, batches[i])
+		} else {
+			counts = n.singleDownloads(ctx, single[i-len(batches)])
+		}
+		mu.Lock()
+		maps.Copy(out, counts)
+		mu.Unlock()
+	})
+	return out
+}
+
+func (n *NPM) bulkDownloads(ctx context.Context, names []string) map[string]int64 {
+	var resp map[string]*npmDownloads
+	if err := n.client.GetJSON(ctx, n.DownloadsURL+"/downloads/point/last-week/"+strings.Join(names, ","), DefaultLimit, &resp); err != nil {
+		return nil
+	}
+	out := make(map[string]int64, len(resp))
+	for name, d := range resp {
+		if d != nil && slices.Contains(names, name) {
+			out[name] = d.Downloads
+		}
+	}
+	return out
+}
+
+func (n *NPM) singleDownloads(ctx context.Context, name string) map[string]int64 {
+	var resp npmDownloads
 	if err := n.client.GetJSON(ctx, n.DownloadsURL+"/downloads/point/last-week/"+name, DefaultLimit, &resp); err != nil {
-		return pkg.UnknownDownloads
+		return nil
 	}
-	return resp.Downloads
+	return map[string]int64{name: resp.Downloads}
 }
 
 // packument is the subset of the npm registry document pkgtrust reads.
@@ -115,6 +176,7 @@ func (d *packument) toPackage(name, version string) (*pkg.Package, error) {
 		Owners:     d.Maintainers.names(),
 		Current:    cur.info(version, times[version]),
 		Repository: cur.Repository.url(),
+		Downloads:  pkg.UnknownDownloads,
 	}
 	if p.Repository == "" {
 		p.Repository = d.Repository.url()

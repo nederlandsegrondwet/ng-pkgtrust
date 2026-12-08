@@ -186,11 +186,18 @@ func TestTyposquat(t *testing.T) {
 		{pkg.NPM, "typescirpt", want{severity: 0.9, reason: `"typescript"`}},
 		{pkg.NPM, "webpack-dev-servr", want{severity: 0.9, reason: `"webpack-dev-server"`}},
 		{pkg.NPM, "my-internal-thing", want{reason: "not similar"}},
+		{pkg.NPM, "express-js", want{severity: 0.6, reason: `popular package "express" with "-js" added`}},
+		{pkg.NPM, "node-lodash", want{severity: 0.6, reason: `"lodash" with "node-" added`}},
+		{pkg.NPM, "node-fetch", want{reason: "well-known"}},
+		{pkg.NPM, "msjs", want{reason: "not similar"}},
 		{pkg.NPM, "qz", want{reason: "not similar"}},
 		{pkg.PyPI, "reqeusts", want{severity: 0.9, reason: `"requests"`}},
 		{pkg.PyPI, "Requests", want{reason: "well-known"}},
 		{pkg.PyPI, "python_dateutil", want{reason: "well-known"}},
 		{pkg.PyPI, "nunpy", want{severity: 0.9, reason: `"numpy"`}},
+		{pkg.PyPI, "requests-python", want{severity: 0.6, reason: `"requests" with "-python" added`}},
+		{pkg.PyPI, "Python_Requests", want{severity: 0.6, reason: `"requests" with "python-" added`}},
+		{pkg.PyPI, "pysix", want{reason: "not similar"}},
 		{pkg.PyPI, "beautifulsoop", want{severity: 0.6, reason: `2 typos away from popular package "beautifulsoup4"`}},
 	}
 	for _, tt := range tests {
@@ -298,5 +305,17 @@ func TestEvaluateReturnsAllSignalsInOrder(t *testing.T) {
 		if r.Name != Names[i] {
 			t.Errorf("result %d = %q, want %q", i, r.Name, Names[i])
 		}
+	}
+}
+
+func BenchmarkTyposquatCheck(b *testing.B) {
+	popular, err := ParsePopular(data.Popular)
+	if err != nil {
+		b.Fatal(err)
+	}
+	names := []string{"expresss", "my-internal-thing", "react-dom", "reqeusts", "express-js"}
+	b.ReportAllocs()
+	for i := 0; b.Loop(); i++ {
+		popular.Check(pkg.NPM, names[i%len(names)])
 	}
 }

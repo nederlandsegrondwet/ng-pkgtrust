@@ -11,11 +11,13 @@ import (
 func newTestNPM(t *testing.T) *NPM {
 	t.Helper()
 	srv := serveFixtures(t, map[string]string{
-		"GET /express":                            "npm/express.json",
-		"GET /esbuild":                            "npm/esbuild.json",
-		"GET /downloads/point/last-week/express":  "npm/express-downloads.json",
-		"GET /downloads/point/last-week/esbuild":  "npm/esbuild-downloads.json",
-		"GET /this-package-does-not-exist-at-all": "npm/not-found.json",
+		"GET /express":                           "npm/express.json",
+		"GET /esbuild":                           "npm/esbuild.json",
+		"GET /downloads/point/last-week/express": "npm/express-downloads.json",
+		"GET /downloads/point/last-week/esbuild": "npm/esbuild-downloads.json",
+		"GET /downloads/point/last-week/express,esbuild,this-package-does-not-exist-at-all": "npm/bulk-downloads.json",
+		"GET /downloads/point/last-week/@types/node":                                        "npm/types-node-downloads.json",
+		"GET /this-package-does-not-exist-at-all":                                           "npm/not-found.json",
 	})
 	n := NewNPM(newTestClient(t))
 	n.RegistryURL, n.DownloadsURL = srv.URL, srv.URL
@@ -48,8 +50,8 @@ func TestNPMFetchLatest(t *testing.T) {
 	if p.Previous == nil || p.Previous.Version != "4.22.3" {
 		t.Errorf("previous = %+v", p.Previous)
 	}
-	if p.Downloads != 222762303 {
-		t.Errorf("downloads = %d", p.Downloads)
+	if p.Downloads != pkg.UnknownDownloads {
+		t.Errorf("Fetch must leave downloads to Downloads, got %d", p.Downloads)
 	}
 	for i := 1; i < len(p.Releases); i++ {
 		if p.Releases[i].Time.Before(p.Releases[i-1].Time) {
@@ -138,5 +140,27 @@ func TestPackumentUnpublished(t *testing.T) {
 	}
 	if _, err := d.toPackage("gone", ""); !IsNotFound(err) {
 		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestNPMDownloads(t *testing.T) {
+	got := newTestNPM(t).Downloads(context.Background(), []string{
+		"express", "esbuild", "this-package-does-not-exist-at-all", "@types/node", "../bad",
+	})
+	want := map[string]int64{"express": 224957025, "esbuild": 468365927, "@types/node": 728721252}
+	if len(got) != len(want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+	for name, n := range want {
+		if got[name] != n {
+			t.Errorf("%s = %d, want %d", name, got[name], n)
+		}
+	}
+}
+
+func TestNPMDownloadsSingleUnscoped(t *testing.T) {
+	got := newTestNPM(t).Downloads(context.Background(), []string{"express"})
+	if got["express"] != 222762303 {
+		t.Errorf("got %v", got)
 	}
 }

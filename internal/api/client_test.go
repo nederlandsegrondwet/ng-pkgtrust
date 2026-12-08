@@ -189,3 +189,50 @@ func TestBackoffStaysBounded(t *testing.T) {
 		}
 	}
 }
+
+func TestClientMergesConcurrentIdenticalRequests(t *testing.T) {
+	var calls atomic.Int32
+	release := make(chan struct{})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		<-release
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	defer srv.Close()
+
+	c := newTestClient(t)
+	var wg sync.WaitGroup
+	errs := make(chan error, 10)
+	for range 10 {
+		wg.Go(func() {
+			_, err := c.Do(context.Background(), Request{Method: http.MethodGet, URL: srv.URL})
+			errs <- err
+		})
+	}
+	for calls.Load() == 0 {
+		time.Sleep(time.Millisecond)
+	}
+	time.Sleep(20 * time.Millisecond)
+	close(release)
+	wg.Wait()
+	close(errs)
+	for err := range errs {
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := calls.Load(); n != 1 {
+		t.Fatalf("server saw %d requests, want 1", n)
+	}
+	if len(c.inflight) != 0 {
+		t.Fatalf("%d requests left in flight", len(c.inflight))
+	}
+}
+
+func TestClientReusesConnections(t *testing.T) {
+	c := NewClient(Options{})
+	tr, ok := c.http.Transport.(*http.Transport)
+	if !ok || tr.MaxIdleConnsPerHost < 8 || !tr.ForceAttemptHTTP2 {
+		t.Fatalf("transport = %+v", c.http.Transport)
+	}
+}

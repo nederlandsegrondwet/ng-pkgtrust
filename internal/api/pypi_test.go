@@ -3,6 +3,8 @@ package api
 import (
 	"context"
 	"testing"
+
+	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
 )
 
 func newTestPyPI(t *testing.T) *PyPI {
@@ -46,8 +48,8 @@ func TestPyPIFetchLatest(t *testing.T) {
 	if p.Previous == nil || p.Previous.Version != "2.34.1" || len(p.Previous.Maintainers) == 0 {
 		t.Errorf("previous = %+v", p.Previous)
 	}
-	if p.Downloads != 355232693 {
-		t.Errorf("downloads = %d", p.Downloads)
+	if p.Downloads != pkg.UnknownDownloads {
+		t.Errorf("Fetch must leave downloads to Downloads, got %d", p.Downloads)
 	}
 }
 
@@ -127,5 +129,12 @@ func TestContacts(t *testing.T) {
 				t.Errorf("contacts(%+v) = %v, want %v", tt.info, got, tt.want)
 			}
 		}
+	}
+}
+
+func TestPyPIDownloads(t *testing.T) {
+	got := newTestPyPI(t).Downloads(context.Background(), []string{"requests", "nope-nope", "-bad"})
+	if len(got) != 1 || got["requests"] != 355232693 {
+		t.Errorf("got %v", got)
 	}
 }
