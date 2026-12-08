@@ -3,6 +3,8 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 
 	"github.com/nederlandsegrondwet/ng-pkgtrust/internal/pkg"
@@ -11,13 +13,12 @@ import (
 func newTestNPM(t *testing.T) *NPM {
 	t.Helper()
 	srv := serveFixtures(t, map[string]string{
-		"GET /express":                           "npm/express.json",
-		"GET /esbuild":                           "npm/esbuild.json",
-		"GET /downloads/point/last-week/express": "npm/express-downloads.json",
-		"GET /downloads/point/last-week/esbuild": "npm/esbuild-downloads.json",
-		"GET /downloads/point/last-week/express,esbuild,this-package-does-not-exist-at-all": "npm/bulk-downloads.json",
-		"GET /downloads/point/last-week/@types/node":                                        "npm/types-node-downloads.json",
-		"GET /this-package-does-not-exist-at-all":                                           "npm/not-found.json",
+		"GET /express":                               "npm/express.json",
+		"GET /esbuild":                               "npm/esbuild.json",
+		"GET /downloads/point/last-week/express":     "npm/express-downloads.json",
+		"GET /downloads/point/last-week/esbuild":     "npm/esbuild-downloads.json",
+		"GET /downloads/point/last-week/@types/node": "npm/types-node-downloads.json",
+		"GET /this-package-does-not-exist-at-all":    "npm/not-found.json",
 	})
 	n := NewNPM(newTestClient(t))
 	n.RegistryURL, n.DownloadsURL = srv.URL, srv.URL
@@ -144,7 +145,24 @@ func TestPackumentUnpublished(t *testing.T) {
 }
 
 func TestNPMDownloads(t *testing.T) {
-	got := newTestNPM(t).Downloads(context.Background(), []string{
+	const bulk = `{"express": {"downloads": 224957025, "package": "express"},
+		"esbuild": {"downloads": 468365927, "package": "esbuild"},
+		"this-package-does-not-exist-at-all": null}`
+	fixtures := serveFixtures(t, map[string]string{
+		"GET /downloads/point/last-week/@types/node": "npm/types-node-downloads.json",
+	})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/downloads/point/last-week/express,esbuild,this-package-does-not-exist-at-all" {
+			_, _ = w.Write([]byte(bulk))
+			return
+		}
+		http.Redirect(w, r, fixtures.URL+r.URL.Path, http.StatusTemporaryRedirect)
+	}))
+	defer srv.Close()
+
+	n := NewNPM(newTestClient(t))
+	n.DownloadsURL = srv.URL
+	got := n.Downloads(context.Background(), []string{
 		"express", "esbuild", "this-package-does-not-exist-at-all", "@types/node", "../bad",
 	})
 	want := map[string]int64{"express": 224957025, "esbuild": 468365927, "@types/node": 728721252}
